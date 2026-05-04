@@ -4,6 +4,9 @@
  */
 package com.mycompany.gestao.pessoal;
 
+import java.util.ArrayList;
+import java.util.List;
+
 /**
  *
  * @author aluno
@@ -13,6 +16,24 @@ public class Usuario {
     private String login;
     private String senha;
     private String perfil;
+    
+     private List<Bombeiro> bombeiros = new ArrayList<>();
+
+    public boolean autenticar(String login, String senha) {
+        return this.login.equals(login) && this.senha.equals(senha);
+    }
+
+    public void cadastrarBombeiro(Bombeiro b) {
+        bombeiros.add(b);
+    }
+
+    public void atualizarBombeiro(Bombeiro b, String novoNome) {
+        b.setNome(novoNome);
+    }
+
+    public void excluirBombeiro(Bombeiro b) {
+        bombeiros.remove(b);
+    }
 
     public int getId() {
         return id;
