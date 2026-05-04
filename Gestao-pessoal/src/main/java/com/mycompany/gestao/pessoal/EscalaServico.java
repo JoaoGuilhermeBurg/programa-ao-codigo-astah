@@ -13,6 +13,18 @@ public class EscalaServico {
     private String data;
     private String turno;
     private String bombeiro;
+    
+    public void alocarBombeiro(String bombeiro) {
+        this.bombeiro = bombeiro;
+    }
+
+    public boolean verificarConflito(String novaData, String novoTurno) {
+        return this.data.equals(novaData) && this.turno.equals(novoTurno);
+    }
+
+    public void cancelarEscala() {
+        this.bombeiro = null;
+    }
 
     public int getId() {
         return id;

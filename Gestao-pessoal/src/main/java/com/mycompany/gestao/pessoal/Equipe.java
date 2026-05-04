@@ -8,6 +8,7 @@ package com.mycompany.gestao.pessoal;
  *
  * @author aluno
  */
+import java.util.ArrayList;
 import java.util.List;
 
 public class Equipe {
@@ -15,7 +16,7 @@ public class Equipe {
     private String nome;
     private String tipo;
     private String status;
-    private List<Bombeiro> bombeiros;
+    private List<Bombeiro> bombeiros = new ArrayList<>();
 
     public int getId() {
         return id;
@@ -55,5 +56,21 @@ public class Equipe {
 
     public void setBombeiros(List<Bombeiro> bombeiros) {
         this.bombeiros = bombeiros;
+    }
+
+    public void adicionarBombeiro(Bombeiro b) {
+        bombeiros.add(b);
+    }
+
+    public void removerBombeiro(Bombeiro b) {
+        bombeiros.remove(b);
+    }
+
+    public void ativar() {
+        this.status = "ativa";
+    }
+
+    public void desativar() {
+        this.status = "inativa";
     }
 }

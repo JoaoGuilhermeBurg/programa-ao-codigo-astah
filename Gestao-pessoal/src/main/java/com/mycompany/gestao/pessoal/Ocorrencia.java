@@ -4,6 +4,9 @@
  */
 package com.mycompany.gestao.pessoal;
 
+import java.util.ArrayList;
+import java.util.List;
+
 /**
  *
  * @author aluno
@@ -14,6 +17,7 @@ public class Ocorrencia {
     private String data;
     private String hora;
     private String status;
+    private List<Equipe> equipes = new ArrayList<>();
 
     public int getId() {
         return id;
@@ -53,5 +57,21 @@ public class Ocorrencia {
 
     public void setStatus(String status) {
         this.status = status;
+    }
+
+    public void iniciar() {
+        this.status = "em andamento";
+    }
+
+    public void atualizarStatus(String status) {
+        this.status = status;
+    }
+
+    public void finalizar() {
+        this.status = "finalizada";
+    }
+
+    public void adicionarEquipe(Equipe equipe) {
+        equipes.add(equipe);
     }
 }

@@ -4,6 +4,9 @@
 
 package com.mycompany.gestao.pessoal;
 
+import java.util.ArrayList;
+import java.util.List;
+
 /**
  *
  * @author aluno
@@ -18,6 +21,9 @@ public class Bombeiro {
     private String especialidade;
     private String contato;
     private String status;
+    private List<Equipe> equipes = new ArrayList<>();
+    private List<Treinamento> treinamentos = new ArrayList<>();
+
 
     public int getIdentificadorBombeiro() {
         return identificadorBombeiro;
@@ -89,5 +95,34 @@ public class Bombeiro {
 
     public void setStatus(String status) {
         this.status = status;
+    }
+    
+    public void cadastrar() {
+        System.out.println("Bombeiro cadastrado: " + nome);
+    }
+
+    public void atualizarDados(String nome, String contato) {
+        this.nome = nome;
+        this.contato = contato;
+    }
+
+    public void alterarStatus(String novoStatus) {
+        this.status = novoStatus;
+    }
+
+    public void adicionarEquipe(Equipe equipe) {
+        equipes.add(equipe);
+    }
+
+    public void removerEquipe(Equipe equipe) {
+        equipes.remove(equipe);
+    }
+
+    public void adicionarTreinamento(Treinamento t) {
+        treinamentos.add(t);
+    }
+
+    public boolean verificarDisponibilidade() {
+        return "ativo".equalsIgnoreCase(status);
     }
 }

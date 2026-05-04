@@ -4,6 +4,9 @@
  */
 package com.mycompany.gestao.pessoal;
 
+import java.util.ArrayList;
+import java.util.List;
+
 /**
  *
  * @author aluno
@@ -14,6 +17,17 @@ public class Treinamento {
     private String descricao;
     private int cargaHoraria;
     private String dataRealizacao;
+    
+    private List<Bombeiro> participantes = new ArrayList<>();
+
+    public void registrarParticipacao(Bombeiro b) {
+        participantes.add(b);
+    }
+
+    public void atualizarTreinamento(String nome, String descricao) {
+        this.nome = nome;
+        this.descricao = descricao;
+    }
 
     public int getId() {
         return id;
